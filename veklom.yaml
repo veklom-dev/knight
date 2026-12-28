@@ -1,0 +1,156 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-KNIGHT-001"
+  name: "The Night Knight by Veklom"
+  slug: "knight"
+  division: "Verification & Adversarial Engineering"
+  category: "Adversarial Premortem & Audit Workbench"
+  summary: "Adversarial premortem, physical cliff simulator, and 6-stage Semmelweis Eliminative Sieve workbench with fail-closed hash-chained audit ledger API."
+  version: "1.0.0"
+  development_status: "EXPERIMENTAL"
+  commercial_status: "RESEARCH"
+  canonical_url: "https://veklom.com"
+  documentation_url: null
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+
+repository:
+  id: "VKLM-REPO-KNIGHT"
+  name: "knight"
+  url: "https://github.com/veklom-dev/knight"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+
+capabilities:
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "Premortem Workbench & Semmelweis Sieve UI"
+      description: "React 19, Vite 8, TypeScript, Three.js, and Recharts workbench."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      last_verified: null
+    - id: "VKLM-CAP-002"
+      name: "Hash-Chained Audit Ledger API"
+      description: "Express endpoints (/api/health, /api/ledger, /api/ledger/verify, /api/ledger/record) backed by @veklom/core-crypto-bridge."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      last_verified: null
+    - id: "VKLM-CAP-003"
+      name: "Core / Web3 Profile Split"
+      description: "KNIGHT_PROFILE=core | web3 runtime configuration."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      last_verified: null
+
+limitations:
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "Windows Application Control blocks the native Rolldown .node binary during local vite build."
+      impact: "Production Vite bundling must run on Linux CI or Cloudflare Pages."
+      mitigation: "Build on Linux CI / Cloudflare Pages."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+    - id: "VKLM-LIM-002"
+      description: "Relative import path to @veklom/core-crypto-bridge in server.js."
+      impact: "Requires sibling repo path or package bundling for standalone deploys."
+      mitigation: "Publish or vendor @veklom/core-crypto-bridge."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+
+verification:
+  overall_status: "PENDING"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+
+intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+  patents:
+    status: "NOT_DECLARED"
+  trademarks:
+    registration_claimed: false
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  open_source: null
+  rights_granted_by_manifest: false
+
+commercial:
+  availability: "RESEARCH"
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    authentication_required: true
+    execution_authority_granted: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright ownership pending verification."
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  updated_at: "2026-12-28"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false

@@ -1,0 +1,25 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "product_id": "VKLM-KNIGHT-001",
+  "capabilities": [
+    {
+      "id": "VKLM-CAP-001",
+      "name": "Premortem Workbench & Semmelweis Sieve UI",
+      "status": "IMPLEMENTED",
+      "evidence_ids": []
+    },
+    {
+      "id": "VKLM-CAP-002",
+      "name": "Hash-Chained Audit Ledger API",
+      "status": "IMPLEMENTED",
+      "evidence_ids": []
+    },
+    {
+      "id": "VKLM-CAP-003",
+      "name": "Core / Web3 Profile Split",
+      "status": "IMPLEMENTED",
+      "evidence_ids": []
+    }
+  ]
+}

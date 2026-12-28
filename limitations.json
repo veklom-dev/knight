@@ -1,0 +1,21 @@
+{
+  "schema": "VGS-004",
+  "version": "1.0.0-draft",
+  "product_id": "VKLM-KNIGHT-001",
+  "limitations": [
+    {
+      "id": "VKLM-LIM-001",
+      "description": "Windows Application Control blocks the native Rolldown .node binary during local vite build.",
+      "impact": "Production Vite bundling must run on Linux CI or Cloudflare Pages.",
+      "mitigation": "Build on Linux CI / Cloudflare Pages.",
+      "status": "OPEN"
+    },
+    {
+      "id": "VKLM-LIM-002",
+      "description": "Relative import path to @veklom/core-crypto-bridge in server.js.",
+      "impact": "Requires sibling repo path or package bundling for standalone deploys.",
+      "mitigation": "Publish or vendor @veklom/core-crypto-bridge.",
+      "status": "OPEN"
+    }
+  ]
+}

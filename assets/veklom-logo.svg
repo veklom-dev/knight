@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="VEKLOM">
+  <rect width="240" height="64" rx="8" fill="#0B0F17"/>
+  <path d="M24 16 L36 48 L48 16" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#F8FAFC">VEKLOM</text>
+</svg>
