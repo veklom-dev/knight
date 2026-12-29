@@ -1247,7 +1247,7 @@ export const ChalkboardOverlay: React.FC<ChalkboardOverlayProps> = ({
           style={{
             cursor: toolMode === 'draw' ? pencilCursor : 'default',
           }}
-          className={`${themeClass} relative h-screen w-screen overflow-hidden select-none`}
+          className={`${themeClass} relative h-[780px] min-h-[720px] w-full overflow-hidden select-none`}
         >
           {/* Minimal Ambient Title Waterline (Bottom-Left, Quiet, Zero Navbar Spine) */}
           <div className="pointer-events-none absolute left-4 bottom-4 z-10 hidden xl:flex items-center gap-2 font-mono text-[11px] text-slate-400/80">

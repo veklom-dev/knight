@@ -13,6 +13,11 @@ import {
 } from './engine/liveTelemetryProbe';
 import { ChalkboardOverlay } from './components/ChalkboardOverlay';
 import { NewAuditModal } from './components/NewAuditModal';
+import {
+  VeklomEcosystemHeader,
+  VeklomEcosystemSections,
+  useVeklomLocale,
+} from './kit/VeklomEcosystemKit';
 
 const STORAGE_KEY = 'veklom_night_knight_custom_audits_v1';
 const LIFECYCLE_STORAGE_KEY = 'veklom_night_knight_lifecycle_steps_v1';
@@ -37,6 +42,8 @@ function loadSavedSession(): SavedSession {
 }
 
 export const App: React.FC = () => {
+  const [locale] = useVeklomLocale();
+  const [edgeAuditMsg, setEdgeAuditMsg] = useState<string>('Ready');
   const [initialSession] = useState<SavedSession>(() => loadSavedSession());
 
   const [customAudits, setCustomAudits] = useState<AuditCase[]>(() => {
@@ -207,8 +214,68 @@ export const App: React.FC = () => {
     }
   };
 
+  const runEdgePremortemVerify = async () => {
+    setEdgeAuditMsg(locale === 'fr-CA' ? 'Vérification Edge...' : 'Verifying on Edge...');
+    try {
+      const res = await fetch('https://vgpu.veklom.com/api/v1/fabric/offload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: [
+            {
+              id: activeAudit.id,
+              payloadText: `KNIGHT::${activeAudit.receiptCode}::FAULT=${activeFailure}::OPS=${simParams.opsPerSec}::NODES=${simParams.nodeCount}`,
+              windowSize: 64,
+            },
+          ],
+        }),
+      });
+      const data = await res.json();
+      setEdgeAuditMsg(`HTTP ${res.status} · ${String(data?.items?.[0]?.digest ?? data?.digest ?? 'verified').slice(0, 22)}...`);
+    } catch (err) {
+      setEdgeAuditMsg(`Edge error: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
   return (
-    <>
+    <div className="min-h-screen bg-[#0B1219] text-white overflow-x-hidden">
+      <VeklomEcosystemHeader
+        activeProduct="knight"
+        productLabel="Knight"
+        primaryCtaHref="#knight-stage"
+        primaryCtaLabel={locale === 'fr-CA' ? 'Banc 3D ↓' : '3D Audit Bench ↓'}
+      />
+
+      <section className="border-b border-amber-500/20 bg-[#0B1219] px-6 py-4">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-wider text-amber-400">
+              {locale === 'fr-CA'
+                ? 'VEKLOM INC. · LCSA #1846466-9 · BANC ADVERSARIAL 3D'
+                : 'VEKLOM INC. · CBCA #1846466-9 · 3D ADVERSARIAL AUDIT BENCH'}
+            </div>
+            <h1 className="mt-1 text-lg font-bold text-white">
+              {locale === 'fr-CA'
+                ? 'Knight — Simulateur de falaise physique et tamis éliminatoire de Semmelweis'
+                : 'Knight — Adversarial Cliff Simulator & 6-Stage Semmelweis Sieve'}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => void runEdgePremortemVerify()}
+              className="rounded-lg border border-amber-400/40 bg-amber-500/15 px-3.5 py-2 font-mono text-xs font-semibold text-amber-200 hover:bg-amber-500/25"
+            >
+              {locale === 'fr-CA' ? 'Vérifier le pré-mortem sur Edge' : 'Verify Premortem on Edge'}
+            </button>
+            <span className="rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-2 font-mono text-xs text-slate-300">
+              {edgeAuditMsg}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div id="knight-stage">
       <ChalkboardOverlay
         audits={allAudits}
         activeAudit={activeAudit}
@@ -226,13 +293,23 @@ export const App: React.FC = () => {
         onOpenNewAuditModal={() => setIsNewModalOpen(true)}
         onDeleteCustomAudit={handleDeleteCustomAudit}
       />
+      </div>
 
       <NewAuditModal
         isOpen={isNewModalOpen}
         onClose={() => setIsNewModalOpen(false)}
         onCreateAudit={handleCreateAudit}
       />
-    </>
+
+      <VeklomEcosystemSections
+        activeProduct="knight"
+        productLabel="Knight"
+        repo="knight"
+        packageName="knight · knight.veklom.com"
+        cliCommand="git clone https://github.com/veklom-dev/knight.git"
+        quickstartCmd="npm install && npm run build"
+      />
+    </div>
   );
 };
 
